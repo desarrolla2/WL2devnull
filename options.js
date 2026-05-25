@@ -1,6 +1,14 @@
 const DEFAULTS = { maxDays: 45, enabled: true, intervalHours: 24, notificationsEnabled: true };
 
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = chrome.i18n.getMessage(el.dataset.i18n);
+  });
+  document.title = chrome.i18n.getMessage('optionsPageTitle');
+}
+
 async function init() {
+  applyI18n();
   await loadSettings();
   await refreshStats();
   await renderHistory();
@@ -21,14 +29,14 @@ async function refreshStats() {
   const data = await chrome.storage.local.get(['lastRun', 'lastDeleted']);
 
   document.getElementById('stat-last-run').textContent = data.lastRun
-    ? new Date(data.lastRun).toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' })
+    ? new Date(data.lastRun).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })
     : '—';
   document.getElementById('stat-last-deleted').textContent =
     data.lastDeleted != null ? String(data.lastDeleted) : '—';
 
   const alarm = await chrome.alarms.get('wl2devnull_daily_clean');
   document.getElementById('stat-next-run').textContent = alarm?.scheduledTime
-    ? new Date(alarm.scheduledTime).toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' })
+    ? new Date(alarm.scheduledTime).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })
     : '—';
 }
 
@@ -70,54 +78,66 @@ async function renderHistory() {
   const { history = [] } = await chrome.storage.local.get('history');
   const container = document.getElementById('history-container');
 
+  while (container.firstChild) container.removeChild(container.firstChild);
+
   if (history.length === 0) {
-    container.innerHTML = '<p class="history-empty">No runs recorded yet.</p>';
+    const empty = document.createElement('p');
+    empty.className = 'history-empty';
+    empty.textContent = chrome.i18n.getMessage('historyEmpty');
+    container.appendChild(empty);
     return;
   }
 
-  const rows = history.map((entry) => {
-    const date = new Date(entry.timestamp).toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' });
+  const table = document.createElement('table');
+  table.className = 'history-table';
+
+  const thead = table.createTHead();
+  const headerRow = thead.insertRow();
+  for (const key of ['historyColDate', 'historyColDeleted', 'historyColTotal', 'historyColDuration', 'historyColStatus']) {
+    const th = document.createElement('th');
+    th.textContent = chrome.i18n.getMessage(key);
+    headerRow.appendChild(th);
+  }
+
+  const tbody = table.createTBody();
+  for (const entry of history) {
+    const date = new Date(entry.timestamp).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' });
     const duration = (entry.durationMs / 1000).toFixed(1) + 's';
-    const statusCell = entry.error
-      ? `<td class="history-status history-status--error" title="${escapeHtml(entry.error)}">Error</td>`
-      : '<td class="history-status history-status--ok">OK</td>';
 
-    return `<tr>
-      <td>${date}</td>
-      <td class="history-num">${entry.deleted}</td>
-      <td class="history-num">${entry.total}</td>
-      <td class="history-num">${duration}</td>
-      ${statusCell}
-    </tr>`;
-  }).join('');
+    const tr = tbody.insertRow();
 
-  container.innerHTML = `
-    <table class="history-table">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Deleted</th>
-          <th>Total</th>
-          <th>Duration</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
-  `;
+    const tdDate = tr.insertCell();
+    tdDate.textContent = date;
+
+    const tdDeleted = tr.insertCell();
+    tdDeleted.className = 'history-num';
+    tdDeleted.textContent = String(entry.deleted);
+
+    const tdTotal = tr.insertCell();
+    tdTotal.className = 'history-num';
+    tdTotal.textContent = String(entry.total);
+
+    const tdDuration = tr.insertCell();
+    tdDuration.className = 'history-num';
+    tdDuration.textContent = duration;
+
+    const tdStatus = tr.insertCell();
+    if (entry.error) {
+      tdStatus.className = 'history-status history-status--error';
+      tdStatus.textContent = chrome.i18n.getMessage('historyStatusError');
+      tdStatus.title = String(entry.error);
+    } else {
+      tdStatus.className = 'history-status history-status--ok';
+      tdStatus.textContent = chrome.i18n.getMessage('historyStatusOk');
+    }
+  }
+
+  container.appendChild(table);
 }
 
 async function onClearHistory() {
   await chrome.storage.local.remove('history');
   await renderHistory();
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 }
 
 document.addEventListener('DOMContentLoaded', init);

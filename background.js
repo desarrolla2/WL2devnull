@@ -68,7 +68,7 @@ export async function runClean() {
 
   const sessionActive = await checkYouTubeSession();
   if (!sessionActive) {
-    const errorMsg = 'No active YouTube session. Visit youtube.com to sign in.';
+    const errorMsg = chrome.i18n.getMessage('errorNoSession');
     await setStatus({ lastError: errorMsg });
     return { error: 'unauthenticated' };
   }
@@ -331,12 +331,12 @@ function extractContinuationToken(data) {
 
 function notifyCleanResult(deleted, total) {
   if (deleted === 0) return;
-  const plural = deleted === 1 ? '' : 's';
+  const videoWord = chrome.i18n.getMessage(deleted === 1 ? 'videoSingular' : 'videoPlural');
   chrome.notifications.create(`wl2devnull_${Date.now()}`, {
     type: 'basic',
     iconUrl: 'icons/icon128.png',
-    title: 'Watch Later cleaned',
-    message: `${deleted} video${plural} removed (${total - deleted} remaining)`,
+    title: chrome.i18n.getMessage('notificationTitle'),
+    message: chrome.i18n.getMessage('notificationMessage', [String(deleted), videoWord, String(total - deleted)]),
   });
 }
 

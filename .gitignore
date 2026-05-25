@@ -9,6 +9,7 @@ node_modules/
 # Chrome extension build artifacts
 *.crx
 *.pem
+*.zip
 dist/
 build/
 web-ext-artifacts/
@@ -29,6 +30,7 @@ Desktop.ini
 # Editor directories and files
 .idea/
 .vscode/
+!.vscode/extensions.json
 *.suo
 *.ntvs*
 *.njsproj
@@ -42,7 +44,14 @@ yarn-error.log*
 logs/
 *.log
 
+# Project var/log — keep directory structure, ignore contents
+var/log/*
+!var/log/.gitkeep
+
 # Misc
 .cache/
 .temp/
 tmp/
+/coverage/
+/var/log/
+/.claude/

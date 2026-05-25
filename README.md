@@ -1,97 +1,88 @@
+[![CI](https://github.com/yourusername/wl2devnull/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/wl2devnull/actions/workflows/ci.yml)
+
 # WL2devnull
 
-![CI](https://github.com/<your-org>/<your-repo>/actions/workflows/ci.yml/badge.svg)
+**WL2devnull** is a Chrome extension (Manifest V3) that automatically removes YouTube Watch Later videos that have been sitting in your queue for too long. Set a threshold in days — anything older
+gets deleted on a schedule, silently, without requiring an API key or developer credentials.
 
-Chrome extension that automatically removes **Watch Later** videos from YouTube that have been in the list for more than N days (default: 45 days).
-
----
-
-## Project structure
-
-```
-WL2devnull/
-├── manifest.json          # Manifest V3
-├── background.js          # Service worker (alarm + YouTube API logic)
-├── popup.html / .css / .js
-├── options.html / .css / .js
-├── icons/
-│   ├── icon.svg           # Vector source
-│   ├── icon16.png         # ← generated with generate_icons.html
-│   ├── icon48.png
-│   └── icon128.png
-└── generate_icons.html    # Open in the browser to export the PNGs
-```
+No OAuth setup, no Google Cloud Console. The extension talks to YouTube through your existing browser session.
 
 ---
 
-## Initial setup (before installing or publishing)
+## Screenshot
 
-### 1. Create a project in Google Cloud Console
-
-1. Go to <https://console.cloud.google.com>
-2. Create a new project and name it **WL2devnull**
-3. Enable the **YouTube Data API v3** (APIs & Services → Enable APIs)
-4. Go to **OAuth consent screen** → External → fill in the required fields
-5. Under **Credentials** → Create Credentials → **OAuth client ID**
-    - Application type: **Chrome Extension**
-    - Extension Item ID: (obtained after loading the unpacked extension)
-6. Copy the generated Client ID
-
-### 2. Paste the Client ID in manifest.json
-
-```json
-"oauth2": {
-  "client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com",
-  ...
-}
-```
-
-### 3. Generate the PNG icons
-
-Open `generate_icons.html` in Chrome, download the three files, and place them in `icons/`.
+<!-- TODO: add a screenshot or GIF of the popup and options page once available -->
+*No screenshot available yet. One will be added before the first public release.*
 
 ---
 
-## Installing in developer mode
+## Installation
 
-1. Chrome → `chrome://extensions/`
-2. Enable **Developer mode** (top-right toggle)
-3. **Load unpacked** → select this folder
-4. Copy the **Extension ID** that appears
-5. Go back to Google Cloud → edit the OAuth client → paste the Extension ID
+### From the Chrome Web Store
+
+> *Not yet published. This section will be updated with the store link once the extension is available.*
+
+### Developer mode (load unpacked)
+
+Use this method to run the extension from source without publishing it.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/wl2devnull.git
+   cd wl2devnull
+   ```
+
+2. Open Chrome and navigate to `chrome://extensions/`.
+
+3. Enable **Developer mode** (toggle in the top-right corner).
+
+4. Click **Load unpacked** and select the cloned repository folder.
+
+5. The extension is now active. Click its icon in the toolbar to open the popup.
+
+> No API key, OAuth client, or Google Cloud project is required. The extension uses your existing YouTube login session.
 
 ---
 
-## Publishing to Chrome Web Store
+## Configuration
 
-1. Package: in `chrome://extensions/` → **Pack extension** → generates the `.crx` and the `.pem` key (save the `.pem`)
-2. Go to <https://chrome.google.com/webstore/devconsole>
-3. Upload the ZIP of the folder (not the .crx for publication)
-4. Complete the listing: icons, screenshots, description
-5. Submit for review
+Open the settings page by clicking **Settings** in the popup, or by navigating to the extension's options via `chrome://extensions/`.
 
----
+| Setting                      | Default           | Description                                                                                                            |
+|------------------------------|-------------------|------------------------------------------------------------------------------------------------------------------------|
+| **Enable automatic cleanup** | On                | Master switch. When off, no automatic runs occur and the alarm is cancelled.                                           |
+| **Remove videos older than** | 45 days           | Videos added to Watch Later more than this many days ago will be deleted. Accepts values from 1 to 365.                |
+| **Check frequency**          | Once a day (24 h) | How often the extension checks and cleans your Watch Later list. Options: every 6 h, 12 h, 24 h, 48 h, or once a week. |
+| **Enable notifications**     | On                | Shows a native OS notification after each automatic clean run that removes at least one video.                         |
 
-## Docker
-
-Run tests and lint without installing Node locally:
-
-```bash
-docker compose run test
-```
-
-Build the distribution ZIP (output goes to `./dist/`):
-
-```bash
-docker compose run build
-```
+Settings are synced across your Chrome profile via `chrome.storage.sync`. The last-run timestamp and deleted-video counts are stored locally via `chrome.storage.local`.
 
 ---
 
 ## How it works
 
-- **Periodic alarm** (`chrome.alarms`): runs once a day by default (configurable)
-- **OAuth2** (`chrome.identity`): authentication delegated to Google, no manual token management
-- **YouTube Data API v3**: lists items from the `WL` (Watch Later) playlist and deletes those exceeding the configured day threshold using the `snippet.publishedAt` field (the date the video was added to the list)
-- Settings (days, interval) are stored in `chrome.storage.sync` (synced across devices)
-- State (last run, deleted videos count) is stored in `chrome.storage.local`
+1. On install (and on each browser startup), a `chrome.alarms` periodic alarm is registered according to the configured check frequency.
+2. When the alarm fires, the service worker calls YouTube's Innertube API using your active browser session — no API key required.
+3. All items in the Watch Later playlist are fetched (with pagination). Any item whose `addedAt` date is older than `maxDays` is deleted via an Innertube API call.
+4. The popup and options page display the result: timestamp, number of videos removed, and total videos found.
+5. If notifications are enabled, a native OS notification is shown when videos are removed.
+
+You can also trigger a clean run manually at any time by clicking **Clean now** in the popup.
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for:
+
+- How to load the extension in developer mode
+- Code style guidelines (ES2022, no frameworks, ESLint)
+- How to run the linter and tests
+- How to submit a pull request
+- How to report bugs
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for the full text.

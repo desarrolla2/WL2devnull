@@ -142,5 +142,40 @@
   },
   "errorNoSession": {
     "message": "No active YouTube session. Visit youtube.com to sign in."
+  },
+  "statsSinceInstall": {
+    "message": "videos cleaned since install"
+  },
+  "resultVideosRemoved": {
+    "message": "$COUNT$ $VIDEOS$ removed.",
+    "description": "Result message showing how many videos were removed. $COUNT$ is the number, $VIDEOS$ is 'video' or 'videos'.",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "videos": { "content": "$2" }
+    }
+  },
+  "resultUnexpectedError": {
+    "message": "Unexpected error: $ERROR$",
+    "description": "Shown when an unexpected error occurs. $ERROR$ is the error message.",
+    "placeholders": {
+      "error": { "content": "$1" }
+    }
+  },
+  "notificationMessage": {
+    "message": "$DELETED$ $VIDEOS$ removed ($REMAINING$ remaining)",
+    "description": "Body of the clean notification. $DELETED$ is deleted count, $VIDEOS$ is 'video'/'videos', $REMAINING$ is remaining count.",
+    "placeholders": {
+      "deleted": { "content": "$1" },
+      "videos": { "content": "$2" },
+      "remaining": { "content": "$3" }
+    }
+  },
+  "videoSingular": {
+    "message": "video",
+    "description": "Singular form of 'video'"
+  },
+  "videoPlural": {
+    "message": "videos",
+    "description": "Plural form of 'video'"
   }
 }

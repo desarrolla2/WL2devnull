@@ -52,7 +52,7 @@ async function onRunNow() {
         $('auth-section').classList.remove('hidden');
         showResult('error', chrome.i18n.getMessage('resultUnauthenticated'));
       } else {
-        showResult('error', `Error: ${res.error}`);
+        showResult('error', chrome.i18n.getMessage('resultUnexpectedError', [res.error]));
       }
     } else if (res?.skipped) {
       showResult('error', chrome.i18n.getMessage('resultDisabled'));
@@ -60,11 +60,14 @@ async function onRunNow() {
       const n = res?.lastDeleted ?? 0;
       showResult('success', n === 0
         ? chrome.i18n.getMessage('resultNoVideos')
-        : `${n} video${n === 1 ? '' : 's'} removed.`);
+        : chrome.i18n.getMessage('resultVideosRemoved', [
+            String(n),
+            chrome.i18n.getMessage(n === 1 ? 'videoSingular' : 'videoPlural'),
+          ]));
       await refreshStatus();
     }
   } catch (err) {
-    showResult('error', `Unexpected error: ${err.message}`);
+    showResult('error', chrome.i18n.getMessage('resultUnexpectedError', [err.message]));
   } finally {
     btn.disabled = false;
     text.textContent = chrome.i18n.getMessage('btnCleanNow');

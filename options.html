@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WL2devnull — Settings</title>
+  <title></title>
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
@@ -11,18 +11,18 @@
     <header>
       <img src="icons/icon48.png" alt="" class="logo">
       <div>
-        <h1>WL2devnull</h1>
-        <p class="subtitle">Settings</p>
+        <h1 data-i18n="extensionTitle"></h1>
+        <p class="subtitle" data-i18n="optionsSubtitle"></p>
       </div>
     </header>
 
     <form id="options-form">
 
       <section class="card">
-        <h2>Automatic cleanup</h2>
+        <h2 data-i18n="sectionAutoCleanup"></h2>
 
         <label class="field">
-          <span class="field-label">Enable automatic cleanup</span>
+          <span class="field-label" data-i18n="fieldEnableAutoCleanup"></span>
           <label class="toggle">
             <input type="checkbox" id="enabled" name="enabled">
             <span class="slider"></span>
@@ -30,7 +30,7 @@
         </label>
 
         <label class="field">
-          <span class="field-label">Remove videos older than</span>
+          <span class="field-label" data-i18n="fieldRemoveOlderThan"></span>
           <div class="field-input-group">
             <input
               type="number"
@@ -41,66 +41,64 @@
               value="45"
               class="field-input"
             >
-            <span class="field-suffix">days in WL</span>
+            <span class="field-suffix" data-i18n="fieldSuffixDaysInWL"></span>
           </div>
-          <span class="field-hint">Minimum 1 day, maximum 365 days.</span>
+          <span class="field-hint" data-i18n="fieldHintMaxDays"></span>
         </label>
 
         <label class="field">
-          <span class="field-label">Check frequency</span>
+          <span class="field-label" data-i18n="fieldCheckFrequency"></span>
           <select id="intervalHours" name="intervalHours" class="field-select">
-            <option value="6">Every 6 hours</option>
-            <option value="12">Every 12 hours</option>
-            <option value="24" selected>Once a day</option>
-            <option value="48">Every 2 days</option>
-            <option value="168">Once a week</option>
+            <option value="6" data-i18n="intervalEvery6h"></option>
+            <option value="12" data-i18n="intervalEvery12h"></option>
+            <option value="24" selected data-i18n="intervalOnceADay"></option>
+            <option value="48" data-i18n="intervalEvery2Days"></option>
+            <option value="168" data-i18n="intervalOnceAWeek"></option>
           </select>
         </label>
 
         <label class="field">
-          <span class="field-label">Enable notifications after each clean</span>
+          <span class="field-label" data-i18n="fieldEnableNotifications"></span>
           <label class="toggle">
             <input type="checkbox" id="notificationsEnabled" name="notificationsEnabled">
             <span class="slider"></span>
           </label>
-          <span class="field-hint">Shows a system notification when videos are removed.</span>
+          <span class="field-hint" data-i18n="fieldHintNotifications"></span>
         </label>
       </section>
 
       <section class="card">
-        <h2>Status</h2>
+        <h2 data-i18n="sectionStatus"></h2>
         <div class="stat-grid">
           <div class="stat">
             <span class="stat-value" id="stat-last-run">—</span>
-            <span class="stat-label">Last run</span>
+            <span class="stat-label" data-i18n="statLabelLastRunOptions"></span>
           </div>
           <div class="stat">
             <span class="stat-value" id="stat-last-deleted">—</span>
-            <span class="stat-label">Removed (last run)</span>
+            <span class="stat-label" data-i18n="statLabelRemovedLastRun"></span>
           </div>
           <div class="stat">
             <span class="stat-value" id="stat-next-run">—</span>
-            <span class="stat-label">Next run</span>
+            <span class="stat-label" data-i18n="statLabelNextRun"></span>
           </div>
         </div>
       </section>
 
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary" id="btn-save">
-          Save changes
-        </button>
-        <span id="save-msg" class="save-msg hidden">✓ Saved</span>
+        <button type="submit" class="btn btn-primary" id="btn-save" data-i18n="btnSaveChanges"></button>
+        <span id="save-msg" class="save-msg hidden" data-i18n="saveConfirmation"></span>
       </div>
 
     </form>
 
     <section class="card" id="history-section">
       <div class="history-header">
-        <h2>Run history</h2>
-        <button type="button" class="btn btn-ghost" id="btn-clear-history">Clear history</button>
+        <h2 data-i18n="sectionHistory"></h2>
+        <button type="button" class="btn btn-ghost" id="btn-clear-history" data-i18n="btnClearHistory"></button>
       </div>
       <div id="history-container">
-        <p class="history-empty">No runs recorded yet.</p>
+        <p class="history-empty" data-i18n="historyEmpty"></p>
       </div>
     </section>
 

@@ -142,5 +142,40 @@
   },
   "errorNoSession": {
     "message": "No hay sesión activa en YouTube. Visita youtube.com para iniciar sesión."
+  },
+  "statsSinceInstall": {
+    "message": "vídeos eliminados desde la instalación"
+  },
+  "resultVideosRemoved": {
+    "message": "$COUNT$ $VIDEOS$ eliminados.",
+    "description": "Mensaje de resultado indicando cuántos vídeos se eliminaron.",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "videos": { "content": "$2" }
+    }
+  },
+  "resultUnexpectedError": {
+    "message": "Error inesperado: $ERROR$",
+    "description": "Se muestra cuando ocurre un error inesperado.",
+    "placeholders": {
+      "error": { "content": "$1" }
+    }
+  },
+  "notificationMessage": {
+    "message": "$DELETED$ $VIDEOS$ eliminados ($REMAINING$ restantes)",
+    "description": "Cuerpo de la notificación de limpieza.",
+    "placeholders": {
+      "deleted": { "content": "$1" },
+      "videos": { "content": "$2" },
+      "remaining": { "content": "$3" }
+    }
+  },
+  "videoSingular": {
+    "message": "vídeo",
+    "description": "Forma singular de 'vídeo'"
+  },
+  "videoPlural": {
+    "message": "vídeos",
+    "description": "Forma plural de 'vídeo'"
   }
 }
