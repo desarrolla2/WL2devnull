@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" class="logo">
+    <div>
+      <h1 data-i18n="extensionTitle"></h1>
+      <p class="tagline" data-i18n="popupTagline"></p>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-section" class="card hidden">
+      <p class="auth-msg" data-i18n="authMsg"></p>
+      <button id="btn-open-yt" class="btn btn-primary" data-i18n="btnOpenYt"></button>
+    </section>
+
+    <section id="status-section" class="card">
+      <div class="stat-row">
+        <span class="stat-label" data-i18n="statLabelLastRun"></span>
+        <span id="last-run" class="stat-value">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label" data-i18n="statLabelVideosRemoved"></span>
+        <span id="last-deleted" class="stat-value">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label" data-i18n="statLabelTotalInWL"></span>
+        <span id="last-total" class="stat-value">—</span>
+      </div>
+      <div id="error-row" class="error-row hidden">
+        <span class="error-icon">⚠</span>
+        <span id="last-error" class="error-text"></span>
+      </div>
+    </section>
+
+    <p id="stats-line" class="stats-line"><span id="total-deleted">0</span> videos cleaned since install</p>
+
+    <div class="actions">
+      <button id="btn-run" class="btn btn-primary">
+        <span id="btn-run-text" data-i18n="btnCleanNow"></span>
+        <span id="btn-run-spinner" class="spinner hidden"></span>
+      </button>
+      <button id="btn-options" class="btn btn-secondary" data-i18n="btnSettings"></button>
+    </div>
+
+    <div id="result-msg" class="result-msg hidden"></div>
+  </main>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

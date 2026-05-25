@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -rn --include=\"*.js\" --include=\"*.json\" --include=\"*.html\" --include=\"*.css\" --include=\"*.md\" -E \"\\(AIza[0-9A-Za-z_-]{35}|ya29\\\\.[0-9A-Za-z_-]+|[0-9]+-[0-9A-Za-z_]{32}\\\\.apps\\\\.googleusercontent\\\\.com|sk-[a-zA-Z0-9]{20,}|password\\\\s*=\\\\s*['\\\\\"][^'\\\\\"]+['\\\\\"]|api[_-]?key\\\\s*=\\\\s*['\\\\\"][^'\\\\\"]{8,}['\\\\\"]|secret\\\\s*=\\\\s*['\\\\\"][^'\\\\\"]+['\\\\\"]|token\\\\s*=\\\\s*['\\\\\"][^'\\\\\"]{8,}['\\\\\"]|PRIVATE KEY|BEGIN RSA\\)\" .)",
+      "Bash(grep -rn --include=\"*.js\" --include=\"*.json\" --include=\"*.html\" --include=\"*.css\" --include=\"*.md\" -E \"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}\" .)",
+      "Bash(npm install *)",
+      "Read(//usr/local/bin/**)",
+      "Read(//home/dgonzalez/.nvm/versions/**)",
+      "Read(//home/dgonzalez/.local/share/mise/installs/**)",
+      "Read(//home/dgonzalez/**)",
+      "Read(//usr/bin/**)",
+      "Read(//opt/**)",
+      "Bash(/home/dgonzalez/.cache/JetBrains/PhpStorm2026.1/acp-agents/.runtimes/node/24.13.0/bin/node --version)",
+      "Bash(/home/dgonzalez/.cache/JetBrains/PhpStorm2026.1/acp-agents/.runtimes/node/24.13.0/bin/npm --version)",
+      "Bash(npm test *)",
+      "Bash(/usr/bin/npm test *)"
+    ]
+  }
+}

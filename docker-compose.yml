@@ -1,0 +1,12 @@
+services:
+  test:
+    build:
+      context: .
+      target: test
+
+  build:
+    build:
+      context: .
+      target: build
+    volumes:
+      - ./dist:/app/dist

@@ -1,0 +1,146 @@
+{
+  "extensionName": {
+    "message": "Limpiador de Ver más tarde"
+  },
+  "extensionDescription": {
+    "message": "Elimina automáticamente los vídeos de YouTube de la lista Ver más tarde que llevan más días de los configurados."
+  },
+  "extensionTitle": {
+    "message": "Limpiador de Ver más tarde"
+  },
+  "popupTagline": {
+    "message": "Limpieza automática de Ver más tarde"
+  },
+  "authMsg": {
+    "message": "Debes iniciar sesión en YouTube para que la extensión funcione."
+  },
+  "btnOpenYt": {
+    "message": "Abrir YouTube para iniciar sesión"
+  },
+  "statLabelLastRun": {
+    "message": "Última ejecución"
+  },
+  "statLabelVideosRemoved": {
+    "message": "Vídeos eliminados"
+  },
+  "statLabelTotalInWL": {
+    "message": "Total en Ver más tarde"
+  },
+  "btnCleanNow": {
+    "message": "Limpiar ahora"
+  },
+  "btnCleaning": {
+    "message": "Limpiando…"
+  },
+  "btnSettings": {
+    "message": "Ajustes"
+  },
+  "resultUnauthenticated": {
+    "message": "No hay sesión activa en YouTube. Inicia sesión en YouTube primero."
+  },
+  "resultDisabled": {
+    "message": "La extensión está desactivada en los ajustes."
+  },
+  "resultNoVideos": {
+    "message": "No hay vídeos que eliminar."
+  },
+  "optionsPageTitle": {
+    "message": "Limpiador de Ver más tarde — Ajustes"
+  },
+  "optionsSubtitle": {
+    "message": "Ajustes"
+  },
+  "sectionAutoCleanup": {
+    "message": "Limpieza automática"
+  },
+  "fieldEnableAutoCleanup": {
+    "message": "Activar limpieza automática"
+  },
+  "fieldRemoveOlderThan": {
+    "message": "Eliminar vídeos con más de"
+  },
+  "fieldSuffixDaysInWL": {
+    "message": "días en Ver más tarde"
+  },
+  "fieldHintMaxDays": {
+    "message": "Mínimo 1 día, máximo 365 días."
+  },
+  "fieldCheckFrequency": {
+    "message": "Frecuencia de comprobación"
+  },
+  "intervalEvery6h": {
+    "message": "Cada 6 horas"
+  },
+  "intervalEvery12h": {
+    "message": "Cada 12 horas"
+  },
+  "intervalOnceADay": {
+    "message": "Una vez al día"
+  },
+  "intervalEvery2Days": {
+    "message": "Cada 2 días"
+  },
+  "intervalOnceAWeek": {
+    "message": "Una vez a la semana"
+  },
+  "fieldEnableNotifications": {
+    "message": "Activar notificaciones después de cada limpieza"
+  },
+  "fieldHintNotifications": {
+    "message": "Muestra una notificación del sistema cuando se eliminan vídeos."
+  },
+  "sectionStatus": {
+    "message": "Estado"
+  },
+  "statLabelLastRunOptions": {
+    "message": "Última ejecución"
+  },
+  "statLabelRemovedLastRun": {
+    "message": "Eliminados (última ejecución)"
+  },
+  "statLabelNextRun": {
+    "message": "Próxima ejecución"
+  },
+  "btnSaveChanges": {
+    "message": "Guardar cambios"
+  },
+  "saveConfirmation": {
+    "message": "✓ Guardado"
+  },
+  "sectionHistory": {
+    "message": "Historial de ejecuciones"
+  },
+  "btnClearHistory": {
+    "message": "Borrar historial"
+  },
+  "historyEmpty": {
+    "message": "Aún no hay ejecuciones registradas."
+  },
+  "historyColDate": {
+    "message": "Fecha"
+  },
+  "historyColDeleted": {
+    "message": "Eliminados"
+  },
+  "historyColTotal": {
+    "message": "Total"
+  },
+  "historyColDuration": {
+    "message": "Duración"
+  },
+  "historyColStatus": {
+    "message": "Estado"
+  },
+  "historyStatusOk": {
+    "message": "OK"
+  },
+  "historyStatusError": {
+    "message": "Error"
+  },
+  "notificationTitle": {
+    "message": "Ver más tarde limpiado"
+  },
+  "errorNoSession": {
+    "message": "No hay sesión activa en YouTube. Visita youtube.com para iniciar sesión."
+  }
+}

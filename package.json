@@ -1,0 +1,34 @@
+{
+  "name": "wl2devnull",
+  "version": "1.0.0",
+  "description": "Chrome extension that auto-deletes YouTube Watch Later videos older than a configured number of days.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "chrome-extension",
+    "youtube",
+    "watch-later",
+    "automation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<your-org>/wl2devnull.git"
+  },
+  "bugs": {
+    "url": "https://github.com/<your-org>/wl2devnull/issues"
+  },
+  "homepage": "https://github.com/<your-org>/wl2devnull#readme",
+  "devDependencies": {
+    "vitest": "^2.0.0",
+    "@vitest/coverage-v8": "^2.0.0"
+  }
+}

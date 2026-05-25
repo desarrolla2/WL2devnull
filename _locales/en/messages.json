@@ -1,0 +1,146 @@
+{
+  "extensionName": {
+    "message": "Watch Later Cleaner"
+  },
+  "extensionDescription": {
+    "message": "Automatically removes YouTube Watch Later videos that have been in the list longer than the configured number of days."
+  },
+  "extensionTitle": {
+    "message": "Watch Later Cleaner"
+  },
+  "popupTagline": {
+    "message": "Automatic Watch Later cleanup"
+  },
+  "authMsg": {
+    "message": "You need to be signed in to YouTube for the extension to work."
+  },
+  "btnOpenYt": {
+    "message": "Open YouTube to sign in"
+  },
+  "statLabelLastRun": {
+    "message": "Last run"
+  },
+  "statLabelVideosRemoved": {
+    "message": "Videos removed"
+  },
+  "statLabelTotalInWL": {
+    "message": "Total in WL"
+  },
+  "btnCleanNow": {
+    "message": "Clean now"
+  },
+  "btnCleaning": {
+    "message": "Cleaning…"
+  },
+  "btnSettings": {
+    "message": "Settings"
+  },
+  "resultUnauthenticated": {
+    "message": "No active YouTube session. Sign in to YouTube first."
+  },
+  "resultDisabled": {
+    "message": "The extension is disabled in settings."
+  },
+  "resultNoVideos": {
+    "message": "No videos to remove."
+  },
+  "optionsPageTitle": {
+    "message": "Watch Later Cleaner — Settings"
+  },
+  "optionsSubtitle": {
+    "message": "Settings"
+  },
+  "sectionAutoCleanup": {
+    "message": "Automatic cleanup"
+  },
+  "fieldEnableAutoCleanup": {
+    "message": "Enable automatic cleanup"
+  },
+  "fieldRemoveOlderThan": {
+    "message": "Remove videos older than"
+  },
+  "fieldSuffixDaysInWL": {
+    "message": "days in WL"
+  },
+  "fieldHintMaxDays": {
+    "message": "Minimum 1 day, maximum 365 days."
+  },
+  "fieldCheckFrequency": {
+    "message": "Check frequency"
+  },
+  "intervalEvery6h": {
+    "message": "Every 6 hours"
+  },
+  "intervalEvery12h": {
+    "message": "Every 12 hours"
+  },
+  "intervalOnceADay": {
+    "message": "Once a day"
+  },
+  "intervalEvery2Days": {
+    "message": "Every 2 days"
+  },
+  "intervalOnceAWeek": {
+    "message": "Once a week"
+  },
+  "fieldEnableNotifications": {
+    "message": "Enable notifications after each clean"
+  },
+  "fieldHintNotifications": {
+    "message": "Shows a system notification when videos are removed."
+  },
+  "sectionStatus": {
+    "message": "Status"
+  },
+  "statLabelLastRunOptions": {
+    "message": "Last run"
+  },
+  "statLabelRemovedLastRun": {
+    "message": "Removed (last run)"
+  },
+  "statLabelNextRun": {
+    "message": "Next run"
+  },
+  "btnSaveChanges": {
+    "message": "Save changes"
+  },
+  "saveConfirmation": {
+    "message": "✓ Saved"
+  },
+  "sectionHistory": {
+    "message": "Run history"
+  },
+  "btnClearHistory": {
+    "message": "Clear history"
+  },
+  "historyEmpty": {
+    "message": "No runs recorded yet."
+  },
+  "historyColDate": {
+    "message": "Date"
+  },
+  "historyColDeleted": {
+    "message": "Deleted"
+  },
+  "historyColTotal": {
+    "message": "Total"
+  },
+  "historyColDuration": {
+    "message": "Duration"
+  },
+  "historyColStatus": {
+    "message": "Status"
+  },
+  "historyStatusOk": {
+    "message": "OK"
+  },
+  "historyStatusError": {
+    "message": "Error"
+  },
+  "notificationTitle": {
+    "message": "Watch Later cleaned"
+  },
+  "errorNoSession": {
+    "message": "No active YouTube session. Visit youtube.com to sign in."
+  }
+}
