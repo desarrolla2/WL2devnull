@@ -28,7 +28,7 @@
   },
   "homepage": "https://github.com/<your-org>/wl2devnull#readme",
   "devDependencies": {
-    "vitest": "^2.0.0",
+    "vitest": "^4.1.11",
     "@vitest/coverage-v8": "^2.0.0"
   }
 }
