@@ -61,9 +61,9 @@ async function onRunNow() {
       showResult('success', n === 0
         ? chrome.i18n.getMessage('resultNoVideos')
         : chrome.i18n.getMessage('resultVideosRemoved', [
-            String(n),
-            chrome.i18n.getMessage(n === 1 ? 'videoSingular' : 'videoPlural'),
-          ]));
+          String(n),
+          chrome.i18n.getMessage(n === 1 ? 'videoSingular' : 'videoPlural'),
+        ]));
       await refreshStatus();
     }
   } catch (err) {

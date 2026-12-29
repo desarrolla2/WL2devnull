@@ -1,4 +1,4 @@
-[![CI](https://github.com/yourusername/wl2devnull/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/wl2devnull/actions/workflows/ci.yml)
+[![CI](https://github.com/desarrolla2/WL2devnull/actions/workflows/ci.yml/badge.svg)](https://github.com/desarrolla2/WL2devnull/actions/workflows/ci.yml)
 
 # WL2devnull
 
@@ -28,8 +28,8 @@ Use this method to run the extension from source without publishing it.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/wl2devnull.git
-   cd wl2devnull
+   git clone https://github.com/desarrolla2/WL2devnull.git
+   cd WL2devnull
    ```
 
 2. Open Chrome and navigate to `chrome://extensions/`.

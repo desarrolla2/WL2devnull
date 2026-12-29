@@ -19,8 +19,8 @@ Thank you for your interest in contributing to WL2devnull! This guide covers eve
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/<your-org>/wl2devnull.git
-   cd wl2devnull
+   git clone https://github.com/desarrolla2/WL2devnull.git
+   cd WL2devnull
    ```
 
 2. **Set up your Google OAuth Client ID** (required for the extension to authenticate with YouTube):
@@ -120,7 +120,7 @@ npm run lint
 
 ## Reporting Bugs
 
-1. Search [existing issues](https://github.com/<your-org>/wl2devnull/issues) to check whether the bug has already been reported.
+1. Search [existing issues](https://github.com/desarrolla2/WL2devnull/issues) to check whether the bug has already been reported.
 2. If not, open a new issue and include:
    - Chrome version and OS
    - Extension version (visible in `chrome://extensions/`)

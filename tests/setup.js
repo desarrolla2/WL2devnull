@@ -3,11 +3,11 @@ import { vi } from 'vitest';
 globalThis.chrome = {
   storage: {
     sync: {
-      get: vi.fn(async (_keys) => ({})),
+      get: vi.fn(async () => ({})),
       set: vi.fn(async () => {}),
     },
     local: {
-      get: vi.fn(async (_keys) => ({})),
+      get: vi.fn(async () => ({})),
       set: vi.fn(async () => {}),
       remove: vi.fn(async () => {}),
     },
@@ -21,6 +21,9 @@ globalThis.chrome = {
   },
   notifications: {
     create: vi.fn(),
+  },
+  i18n: {
+    getMessage: vi.fn((key) => key),
   },
   runtime: {
     onInstalled: {
