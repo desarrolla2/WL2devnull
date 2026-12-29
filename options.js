@@ -78,7 +78,7 @@ async function renderHistory() {
   const { history = [] } = await chrome.storage.local.get('history');
   const container = document.getElementById('history-container');
 
-  while (container.firstChild) container.removeChild(container.firstChild);
+  while (container.firstChild) { container.removeChild(container.firstChild); }
 
   if (history.length === 0) {
     const empty = document.createElement('p');

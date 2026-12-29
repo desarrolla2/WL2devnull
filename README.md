@@ -1,4 +1,4 @@
-[![CI](https://github.com/yourusername/wl2devnull/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/wl2devnull/actions/workflows/ci.yml)
+[![CI](https://github.com/desarrolla2/WL2devnull/actions/workflows/ci.yml/badge.svg)](https://github.com/desarrolla2/WL2devnull/actions/workflows/ci.yml)
 
 # WL2devnull
 
@@ -9,27 +9,14 @@ No OAuth setup, no Google Cloud Console. The extension talks to YouTube through 
 
 ---
 
-## Screenshot
-
-<!-- TODO: add a screenshot or GIF of the popup and options page once available -->
-*No screenshot available yet. One will be added before the first public release.*
-
----
-
 ## Installation
 
-### From the Chrome Web Store
-
-> *Not yet published. This section will be updated with the store link once the extension is available.*
-
-### Developer mode (load unpacked)
-
-Use this method to run the extension from source without publishing it.
+The extension is not in the Chrome Web Store: load it from source.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/wl2devnull.git
-   cd wl2devnull
+   git clone https://github.com/desarrolla2/WL2devnull.git
+   cd WL2devnull
    ```
 
 2. Open Chrome and navigate to `chrome://extensions/`.

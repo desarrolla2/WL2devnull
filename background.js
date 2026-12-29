@@ -64,7 +64,7 @@ export async function scheduleAlarm() {
 export async function runClean() {
   const { maxDays = 45, enabled = true, notificationsEnabled = true } = await chrome.storage.sync.get(['maxDays', 'enabled', 'notificationsEnabled']);
 
-  if (!enabled) return { skipped: true };
+  if (!enabled) {return { skipped: true };}
 
   const sessionActive = await checkYouTubeSession();
   if (!sessionActive) {
@@ -206,7 +206,7 @@ export async function fetchWLItemsViaSession() {
 
     for (const raw of rawItems) {
       const videoId = raw.videoId;
-      if (!videoId) continue;
+      if (!videoId) { continue; }
 
       if (!updatedSeenDates[videoId]) {
         updatedSeenDates[videoId] = now;
@@ -259,16 +259,16 @@ function extractPlaylistItems(data) {
   if (tabs) {
     for (const tab of tabs) {
       const sectionList = tab?.tabRenderer?.content?.sectionListRenderer;
-      if (!sectionList) continue;
+      if (!sectionList) { continue; }
       for (const section of sectionList?.contents ?? []) {
         const itemSection = section?.itemSectionRenderer;
-        if (!itemSection) continue;
+        if (!itemSection) { continue; }
         for (const content of itemSection?.contents ?? []) {
           const playlist = content?.playlistVideoListRenderer;
-          if (!playlist) continue;
+          if (!playlist) { continue; }
           for (const entry of playlist?.contents ?? []) {
             const renderer = entry?.playlistVideoRenderer;
-            if (!renderer) continue;
+            if (!renderer) { continue; }
             items.push({
               videoId: renderer.videoId,
               title: renderer?.title?.runs?.[0]?.text ?? '',
@@ -286,7 +286,7 @@ function extractPlaylistItems(data) {
 
   for (const entry of continuationItems) {
     const renderer = entry?.playlistVideoRenderer;
-    if (!renderer) continue;
+    if (!renderer) { continue; }
     items.push({
       videoId: renderer.videoId,
       title: renderer?.title?.runs?.[0]?.text ?? '',
@@ -305,7 +305,7 @@ function extractContinuationToken(data) {
 
   for (const entry of continuationItems) {
     const token = entry?.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token;
-    if (token) return token;
+    if (token) { return token; }
   }
 
   // From initial browse response nested inside playlist contents
@@ -317,7 +317,7 @@ function extractContinuationToken(data) {
         for (const content of section?.itemSectionRenderer?.contents ?? []) {
           for (const entry of content?.playlistVideoListRenderer?.contents ?? []) {
             const token = entry?.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token;
-            if (token) return token;
+            if (token) { return token; }
           }
         }
       }
@@ -330,7 +330,7 @@ function extractContinuationToken(data) {
 // ── Notifications ─────────────────────────────────────────────────────────────
 
 function notifyCleanResult(deleted, total) {
-  if (deleted === 0) return;
+  if (deleted === 0) { return; }
   const videoWord = chrome.i18n.getMessage(deleted === 1 ? 'videoSingular' : 'videoPlural');
   chrome.notifications.create(`wl2devnull_${Date.now()}`, {
     type: 'basic',

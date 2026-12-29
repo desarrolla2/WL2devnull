@@ -11,7 +11,7 @@
   "rules": {
     "no-unused-vars": "warn",
     "no-console": "warn",
-    "eqeqeq": ["error", "always"],
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
     "curly": ["error", "all"],
     "semi": ["error", "always"],
     "quotes": ["error", "single", { "avoidEscape": true }],
